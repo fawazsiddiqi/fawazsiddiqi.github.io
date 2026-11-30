@@ -18,6 +18,10 @@ tags: [Cloud, Architecture]
 # it, because X drops images over 4096 px and WhatsApp over ~300 KB.
 # Leave this out to use the site's default card.
 # image: /cdn-cgi/image/width=1200,height=630,fit=cover,quality=80,format=jpeg/assets/img/blog/your-image.jpg
+
+# Optional: when you make a real update to the post (not a typo fix), set
+# this to that day. Search engines then show the post as recently updated.
+# last_modified_at: 2026-12-01
 ---
 
 Write the post here in Markdown. Everything below is an example; delete it.
