@@ -763,6 +763,8 @@ a.card:active { transform: scale(0.985); transition-duration: 0.12s; }
 .prose li + li { margin-top: 0.35rem; }
 .prose a { color: var(--accent); text-underline-offset: 3px; }
 .prose img { border-radius: var(--r-md); margin: 1.5rem 0; }
+/* Diagrams ship a light and a dark render; show the one for the current theme. */
+:root[data-theme="dark"] .only-light, :root[data-theme="light"] .only-dark { display: none; }
 .prose blockquote {
   margin: 1.5rem 0; padding-left: 1.1rem;
   border-left: 2px solid var(--accent); color: var(--ink-3);
