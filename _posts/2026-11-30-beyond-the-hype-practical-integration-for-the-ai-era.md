@@ -5,8 +5,6 @@ tags: [Agentic AI, Enterprise Integration, API Management, Event-Driven Architec
 image: /cdn-cgi/image/width=1200,height=630,fit=cover,quality=80,format=jpeg/assets/img/blog/igor-omilaev-2026-11-30-beyond-the-hype-practical-integration-for-the-ai-era.jpg
 ---
 
-# Beyond the Hype: Practical Integration for the AI Era
-
 *Why your AI strategy is really an integration strategy*
 
 I recently spoke with a customer whose core platform was built in 2019. By most standards, that isn't legacy. It works, it's stable, and the business depends on it every day. Even so, they wanted to modernize, and their first instinct was a rewrite.
