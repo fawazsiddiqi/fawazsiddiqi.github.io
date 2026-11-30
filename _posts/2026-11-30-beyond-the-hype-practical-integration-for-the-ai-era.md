@@ -146,3 +146,7 @@ The AI hype cycle will keep producing new models, new agents and new acronyms. T
 - Deployed it all on a **flexible, sovereignty-ready foundation**
 
 AI is only as powerful as what it can access, and integration decides that access.
+
+---
+
+*The views in this post are my own.*
