@@ -32,7 +32,31 @@
     })();
   </script>
 
+  {%- if page.collection == "posts" %}
+  {%- comment %} On posts, drop jekyll-seo-tag's BlogPosting JSON-LD (its author is a bare name) and
+      emit our own whose author is the /#person entity below, so posts link to the full profile. {% endcomment %}
+  {%- capture seo_tags %}{% seo %}{% endcapture %}
+  {{ seo_tags | split: '<script type="application/ld+json">' | first }}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | default: site.description | strip | jsonify }},
+      "image": {{ page.image | absolute_url | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+      "keywords": {{ page.tags | jsonify }},
+      "inLanguage": {{ site.lang | jsonify }},
+      "url": {{ page.url | absolute_url | jsonify }},
+      "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} },
+      "author": { "@type": "Person", "@id": {{ "/#person" | absolute_url | jsonify }}, "name": {{ site.author.name | jsonify }}, "url": {{ "/about/" | absolute_url | jsonify }} },
+      "publisher": { "@id": {{ "/#person" | absolute_url | jsonify }} }
+    }
+  </script>
+  {%- else %}
   {% seo %}
+  {%- endif %}
   {%- comment %} Tells search engines and AI answer engines who the site belongs to, on every page,
       under one @id so posts are tied to the same person. Built from _data, so it follows the
       current job, skills, certifications and social links. {% endcomment %}
