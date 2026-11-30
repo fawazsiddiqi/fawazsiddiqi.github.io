@@ -22,6 +22,11 @@ tags: [Cloud, Architecture]
 # Optional: when you make a real update to the post (not a typo fix), set
 # this to that day. Search engines then show the post as recently updated.
 # last_modified_at: 2026-12-01
+
+# Optional: turn on Mermaid diagrams. Then any ```mermaid code block in the post
+# is drawn as a diagram, in light or dark to match the site. Leave it off when
+# the post has no diagrams, so the page doesn't load the Mermaid library.
+# mermaid: true
 ---
 
 Write the post here in Markdown. Everything below is an example; delete it.
