@@ -18,7 +18,8 @@
       <a class="panel card post-card reveal" href="{{ href }}"{% if post.redirect_to and site.open_new_tab %} target="_blank" rel="noopener"{% endif %}>
         <p class="post-meta">
           <span class="mono">{{ post.date | date: "%b %Y" }}</span>
-          {%- for tag in post.tags %}<span class="tool">{{ tag }}</span>{% endfor %}
+          {%- for tag in post.tags limit: 3 %}<span class="tool">{{ tag }}</span>{% endfor %}
+          {%- if post.tags.size > 3 %}<span class="tool" title="{{ post.tags | slice: 3, post.tags.size | join: ', ' }}">+{{ post.tags.size | minus: 3 }}</span>{% endif %}
         </p>
         <h3 class="post-title">{{ post.title }}</h3>
         {%- if post.description %}<p class="card-desc">{{ post.description }}</p>{% endif %}
