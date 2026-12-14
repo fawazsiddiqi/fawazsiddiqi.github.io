@@ -29,6 +29,9 @@
 - name: "Microsoft Certified: Azure Fundamentals"
   issuer: Microsoft
   year: 2025
+- name: The Open Group Certified Technical Specialist
+  issuer: The Open Group
+  year: 2023
 - credly: IBM Certified Professional Sales Engineer - Cloud v1
   name: IBM Certified Professional Sales Engineer, Cloud
   issuer: IBM
