@@ -12,18 +12,15 @@
 - name: IBM Certified Professional Architect, Cloud
   issuer: IBM
   year: 2023
-- name: IBM Cloud for Financial Services Specialty
+- name: IBM Architectural Advantage Practitioner Advanced
   issuer: IBM
-  year: 2024
+  year: 2026
+- name: IBM Recognized Teacher/Educator
+  issuer: IBM
+  year: 2026
 - name: 'Microsoft Certified: Azure Fundamentals'
   issuer: Microsoft
   year: 2025
-- name: IBM Certified Professional SRE, Cloud
-  issuer: IBM
-  year: 2023
-- name: IBM Cloud Satellite Specialty
-  issuer: IBM
-  year: 2022
 - name: IBM Certified Professional Sales Engineer, Cloud
   issuer: IBM
   year: 2022
