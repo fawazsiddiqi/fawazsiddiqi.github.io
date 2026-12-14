@@ -43,7 +43,7 @@ Sovereignty also means strategic autonomy. If a vendor changes its pricing model
 
 ## Reference Pattern: A Hybrid Sovereign AI Architecture
 
-In practice, very few enterprises run 100% air-gapped environments—the cost and operational drag are simply too high. Instead, leading architects are building **policy-routed hybrid topologies**.
+In practice, very few enterprises run 100% air-gapped environments; the cost and operational drag are simply too high. Instead, leading architects are building **policy-routed hybrid topologies**.
 
 The goal is to keep non-sensitive workloads in elastic public clouds while routing sensitive data, encryption keys, and proprietary RAG pipelines through an isolated sovereign boundary. By placing an **Internal Policy Gateway** (handling PII scrubbing, data classification, and audit logs) between your applications and your infrastructure, you gain two critical advantages: your developers write against a single unified API, and your security team can dynamically shift workloads toward the sovereign boundary as regulations tighten, without rewriting application logic.
 
