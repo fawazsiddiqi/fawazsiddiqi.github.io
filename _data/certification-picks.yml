@@ -20,18 +20,15 @@
 - credly: IBM Certified Professional Architect - Cloud v6
   name: IBM Certified Professional Architect, Cloud
   issuer: IBM
-- credly: IBM Cloud for Financial Services v2 Specialty
-  name: IBM Cloud for Financial Services Specialty
+- credly: IBM Architectural Advantage Practitioner Advanced
+  name: IBM Architectural Advantage Practitioner Advanced
+  issuer: IBM
+- credly: IBM Recognized Teacher/Educator
+  name: IBM Recognized Teacher/Educator
   issuer: IBM
 - name: "Microsoft Certified: Azure Fundamentals"
   issuer: Microsoft
   year: 2025
-- credly: IBM Certified Professional SRE - Cloud v2
-  name: IBM Certified Professional SRE, Cloud
-  issuer: IBM
-- credly: IBM Cloud Satellite v1 Specialty
-  name: IBM Cloud Satellite Specialty
-  issuer: IBM
 - credly: IBM Certified Professional Sales Engineer - Cloud v1
   name: IBM Certified Professional Sales Engineer, Cloud
   issuer: IBM
