@@ -6,12 +6,6 @@
 - name: Architect Profession Certification - Level 2 Expert
   issuer: IBM
   year: 2026
-- name: IBM Certified Advanced Architect, Cloud
-  issuer: IBM
-  year: 2023
-- name: IBM Certified Professional Architect, Cloud
-  issuer: IBM
-  year: 2023
 - name: IBM Architectural Advantage Practitioner Advanced
   issuer: IBM
   year: 2026
@@ -21,6 +15,12 @@
 - name: 'Microsoft Certified: Azure Fundamentals'
   issuer: Microsoft
   year: 2025
+- name: IBM Certified Advanced Architect, Cloud
+  issuer: IBM
+  year: 2023
+- name: IBM Certified Professional Architect, Cloud
+  issuer: IBM
+  year: 2023
 - name: The Open Group Certified Technical Specialist
   issuer: The Open Group
   year: 2023

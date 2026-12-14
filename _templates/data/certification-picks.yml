@@ -1,5 +1,5 @@
 # Skills page -> "What I'm certified in"      Add to: _data/certification-picks.yml
-# Cards appear in the order of the file.
+# Cards are sorted newest first; within a year they follow the order of the file.
 
 # On Credly: use the badge's exact name. Year and expiry are filled in.
 - credly: Badge name on Credly

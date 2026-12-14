@@ -18,7 +18,7 @@ hardcoded in the templates.
 | Leadership & community | `_data/highlights.yml` |
 | Mentorships & hackathons | `_data/mentor.yml` |
 | Skills, in groups (plain names, no levels) | `_data/skills.yml` |
-| Certifications: which Credly badges to show, in order | `_data/certification-picks.yml` (`certifications.yml` is generated from it) |
+| Certifications: which Credly badges to show (sorted newest first) | `_data/certification-picks.yml` (`certifications.yml` is generated from it) |
 | GitHub repos shown under Work | `_data/github-projects.yml` |
 | Social links, in order | `_data/social.yml` |
 | Projects | `_projects/*.md` (front matter: `name`, `order`, `tools`, `description`, optional `redirect_to`) |

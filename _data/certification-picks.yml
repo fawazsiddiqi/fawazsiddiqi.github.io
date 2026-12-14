@@ -1,4 +1,5 @@
-# The certifications shown on the Skills page, in this order. EDIT THIS FILE, not certifications.yml.
+# The certifications shown on the Skills page. EDIT THIS FILE, not certifications.yml.
+# Cards are sorted newest first. Within a year they follow the order here; cards without a year go last.
 #
 # credly:  the badge's exact name on Credly. The year is filled in, and the card goes away once the badge expires.
 # name:    what the card says (optional, default: the Credly name)
@@ -14,9 +15,6 @@
 - credly: IBM Certified Advanced Architect - Cloud v1
   name: IBM Certified Advanced Architect, Cloud
   issuer: IBM
-- credly: "Professional Certification: Certified Technical Specialist, Package Application Implementation"
-  name: The Open Group Certified Technical Specialist
-  issuer: The Open Group
 - credly: IBM Certified Professional Architect - Cloud v6
   name: IBM Certified Professional Architect, Cloud
   issuer: IBM

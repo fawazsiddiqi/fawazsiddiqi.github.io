@@ -51,7 +51,8 @@ def build(picks, badges, today):
         certs.append({"name": p.get("name", p["credly"]),
                       "issuer": p.get("issuer") or b["issuer"]["entities"][0]["entity"]["name"],
                       "year": int(b["issued_at_date"][:4])})
-    return certs
+    # newest first; same-year cards keep the picks order, and cards without a year go last
+    return sorted(certs, key=lambda c: -int(c.get("year") or 0))
 
 
 def test():
@@ -63,8 +64,8 @@ def test():
     picks = [{"credly": "Last day", "name": "Nice", "issuer": "IBM"}, {"credly": "Lapsed"},
              {"name": "Manual", "issuer": "X"}, {"credly": "Renewed"}]
     assert build(picks, badges, "2026-06-01") == [
-        {"name": "Nice", "issuer": "IBM", "year": 2024}, {"name": "Manual", "issuer": "X"},
-        {"name": "Renewed", "issuer": "Org", "year": 2026}]
+        {"name": "Renewed", "issuer": "Org", "year": 2026}, {"name": "Nice", "issuer": "IBM", "year": 2024},
+        {"name": "Manual", "issuer": "X"}]
     try:
         build([{"credly": "Typo"}], badges, "2026-06-01")
     except SystemExit:
