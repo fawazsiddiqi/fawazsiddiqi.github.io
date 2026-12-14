@@ -21,6 +21,9 @@
 - name: 'Microsoft Certified: Azure Fundamentals'
   issuer: Microsoft
   year: 2025
+- name: The Open Group Certified Technical Specialist
+  issuer: The Open Group
+  year: 2023
 - name: IBM Certified Professional Sales Engineer, Cloud
   issuer: IBM
   year: 2022
