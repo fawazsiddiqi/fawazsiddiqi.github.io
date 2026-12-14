@@ -1,7 +1,7 @@
 # fawazsiddiqi.dev
 
-Personal site. Jekyll on GitHub Pages: no build pipeline, no npm, no Actions.
-Push to the repo and GitHub builds it.
+Personal site. Jekyll on GitHub Pages: no build pipeline, no npm.
+Push to the repo and GitHub builds it. One Action keeps the certifications in step with Credly.
 
 ## Editing content
 
@@ -18,7 +18,7 @@ hardcoded in the templates.
 | Leadership & community | `_data/highlights.yml` |
 | Mentorships & hackathons | `_data/mentor.yml` |
 | Skills, in groups (plain names, no levels) | `_data/skills.yml` |
-| Certifications: name, issuer, optional year | `_data/certifications.yml` |
+| Certifications: which Credly badges to show, in order | `_data/certification-picks.yml` (`certifications.yml` is generated from it) |
 | GitHub repos shown under Work | `_data/github-projects.yml` |
 | Social links, in order | `_data/social.yml` |
 | Projects | `_projects/*.md` (front matter: `name`, `order`, `tools`, `description`, optional `redirect_to`) |
@@ -33,6 +33,13 @@ Refresh stars, descriptions and years for the GitHub cards:
 
 ```bash
 python3 tools/refresh-repos.py          # add GITHUB_TOKEN=... to avoid the 60/hour limit
+```
+
+Certification years and expiry come from Credly. `.github/workflows/certifications.yml` runs every
+Monday and whenever `_data/certification-picks.yml` changes on `main`. To run it by hand:
+
+```bash
+python3 tools/refresh-certifications.py          # needs PyYAML
 ```
 
 Project cards link out only when the project has `redirect_to`. For per-project

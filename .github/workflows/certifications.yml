@@ -1,0 +1,38 @@
+name: Refresh certifications from Credly
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays, 06:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [_data/certification-picks.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: certifications
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -c "import yaml" || (sudo apt-get update && sudo apt-get install -y python3-yaml)
+      - run: python3 tools/refresh-certifications.py --test
+      - run: python3 tools/refresh-certifications.py
+      - name: Commit and publish if the list changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- _data/certifications.yml && exit 0
+          # same author as the latest commit
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -m "Refresh certifications from Credly" -- _data/certifications.yml
+          git push
+          # a push made with the built-in token doesn't start a Pages build, so ask for one
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

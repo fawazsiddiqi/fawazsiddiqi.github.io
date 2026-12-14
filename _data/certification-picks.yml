@@ -1,0 +1,39 @@
+# The certifications shown on the Skills page, in this order. EDIT THIS FILE, not certifications.yml.
+#
+# credly:  the badge's exact name on Credly. The year is filled in, and the card goes away once the badge expires.
+# name:    what the card says (optional, default: the Credly name)
+# issuer:  the small line above it (optional, default: the Credly issuer)
+#
+# Not on Credly? Leave `credly` out and write name, issuer and (optional) year yourself.
+
+- credly: "Professional Certification: Level 2 - Master Certified Solution Architect"
+  name: The Open Group Certified Master Architect
+  issuer: The Open Group
+- credly: Architect Profession Certification - Level 2 Expert
+  issuer: IBM
+- credly: IBM Certified Advanced Architect - Cloud v1
+  name: IBM Certified Advanced Architect, Cloud
+  issuer: IBM
+- credly: "Professional Certification: Certified Technical Specialist, Package Application Implementation"
+  name: The Open Group Certified Technical Specialist
+  issuer: The Open Group
+- credly: IBM Certified Professional Architect - Cloud v6
+  name: IBM Certified Professional Architect, Cloud
+  issuer: IBM
+- credly: IBM Cloud for Financial Services v2 Specialty
+  name: IBM Cloud for Financial Services Specialty
+  issuer: IBM
+- name: "Microsoft Certified: Azure Fundamentals"
+  issuer: Microsoft
+  year: 2025
+- credly: IBM Certified Professional SRE - Cloud v2
+  name: IBM Certified Professional SRE, Cloud
+  issuer: IBM
+- credly: IBM Cloud Satellite v1 Specialty
+  name: IBM Cloud Satellite Specialty
+  issuer: IBM
+- credly: IBM Certified Professional Sales Engineer - Cloud v1
+  name: IBM Certified Professional Sales Engineer, Cloud
+  issuer: IBM
+- name: Red Hat OpenShift Administration I
+  issuer: Red Hat

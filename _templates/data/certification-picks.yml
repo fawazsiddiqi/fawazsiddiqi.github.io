@@ -1,0 +1,12 @@
+# Skills page -> "What I'm certified in"      Add to: _data/certification-picks.yml
+# Cards appear in the order of the file.
+
+# On Credly: use the badge's exact name. Year and expiry are filled in.
+- credly: Badge name on Credly
+  name: Certification name      # optional: a shorter name for the card
+  issuer: IBM                   # optional: shown in small caps above the name
+
+# Not on Credly
+- name: Certification name
+  issuer: IBM
+  year: 2027                    # optional: leave the line out if unknown
