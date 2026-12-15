@@ -3,6 +3,12 @@ name: Build and deploy site
 on:
   push:
     branches: [main]
+    paths-ignore:   # not part of the built site; a push touching anything else still builds
+      - README.md
+      - Gemfile
+      - .gitignore
+      - _templates/**
+      - tools/refresh-repos.py
   schedule:
     - cron: "17 6 * * 1"   # weekly Credly refresh
   workflow_dispatch:
