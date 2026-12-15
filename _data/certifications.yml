@@ -12,6 +12,9 @@
 - name: IBM Recognized Teacher/Educator
   issuer: IBM
   year: 2026
+- name: IBM Integration Practitioner Mastery
+  issuer: IBM
+  year: 2026
 - name: 'Microsoft Certified: Azure Fundamentals'
   issuer: Microsoft
   year: 2025
