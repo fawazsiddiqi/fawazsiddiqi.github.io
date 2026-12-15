@@ -20,14 +20,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 -c "import yaml" || (sudo apt-get update && sudo apt-get install -y python3-yaml)
       - run: python3 tools/refresh-certifications.py --test
       - name: Refresh certifications (falls back to the committed list)
         run: python3 tools/refresh-certifications.py || echo "::warning::Credly refresh failed, using committed certifications.yml"
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/jekyll-build-pages@v1   # same github-pages gem as the branch build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -36,4 +36,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
