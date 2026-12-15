@@ -33,6 +33,9 @@
 - name: The Open Group Certified Technical Specialist
   issuer: The Open Group
   year: 2023
+  - name: Technical Specialist Profession Certification - Experienced
+  issuer: IBM
+  year: 2023
 - credly: IBM Certified Professional Sales Engineer - Cloud v1
   name: IBM Certified Professional Sales Engineer, Cloud
   issuer: IBM
