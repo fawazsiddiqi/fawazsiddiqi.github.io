@@ -24,6 +24,9 @@
 - credly: IBM Recognized Teacher/Educator
   name: IBM Recognized Teacher/Educator
   issuer: IBM
+- credly: IBM Integration Practitioner Mastery
+  name: IBM Integration Practitioner Mastery
+  issuer: IBM
 - name: "Microsoft Certified: Azure Fundamentals"
   issuer: Microsoft
   year: 2025
