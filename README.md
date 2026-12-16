@@ -29,16 +29,13 @@ hardcoded in the templates.
 The current role in the hero chip is just the first entry of `_data/timeline.yml`,
 so a promotion is a one-line edit.
 
-Refresh stars, descriptions and years for the GitHub cards:
+Every site build (`.github/workflows/pages.yml`: each merge to `main`, plus Mondays) refreshes the
+GitHub cards (stars, descriptions, creation years) and the certifications (years and expiry from Credly).
+The results go into the build and are not committed; the committed `_data/github-projects.yml` and
+`_data/certifications.yml` are only fallbacks if GitHub or Credly fail. To refresh them by hand:
 
 ```bash
 python3 tools/refresh-repos.py          # add GITHUB_TOKEN=... to avoid the 60/hour limit
-```
-
-Certification years and expiry come from Credly. `.github/workflows/certifications.yml` runs every
-Monday and whenever `_data/certification-picks.yml` changes on `main`. To run it by hand:
-
-```bash
 python3 tools/refresh-certifications.py          # needs PyYAML
 ```
 
