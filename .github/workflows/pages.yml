@@ -8,7 +8,6 @@ on:
       - Gemfile
       - .gitignore
       - _templates/**
-      - tools/refresh-repos.py
   pull_request:     # build-only check; no paths-ignore, a skipped required check blocks the PR
     branches: [main]
   schedule:
@@ -33,6 +32,10 @@ jobs:
       - run: python3 tools/refresh-certifications.py --test
       - name: Refresh certifications (falls back to the committed list)
         run: python3 tools/refresh-certifications.py || echo "::warning::Credly refresh failed, using committed certifications.yml"
+      - name: Refresh GitHub projects (falls back to the committed list)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # avoids the 60/hour anonymous limit
+        run: python3 tools/refresh-repos.py || echo "::warning::GitHub projects refresh failed, using committed github-projects.yml"
       - uses: actions/configure-pages@v6
       - uses: actions/jekyll-build-pages@v1   # same github-pages gem as the branch build
       - uses: actions/upload-pages-artifact@v5

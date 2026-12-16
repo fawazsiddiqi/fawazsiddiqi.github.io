@@ -40,7 +40,7 @@ for n in order:
             f"  description: {q(r['description'])}",
             f"  language: {q(r['language'] or '')}",
             f"  stars: {r['stargazers_count']}",
-            f"  year: {q(r['pushed_at'][:4])}",
+            f"  year: {q(r['created_at'][:4])}",  # pushed_at jumps on any push
             f"  fork: {'true' if r['fork'] else 'false'}", ""]
 DATA.write_text("\n".join(out))
 print(f"updated {len(order)} repos in {DATA}")

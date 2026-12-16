@@ -14,7 +14,7 @@
   description: "This is a CP4D demo asset that focuses on Up/Cross sells in the Banking industry focusing on targeting customer for the right products. In other words it predicts which customers are more likely to buy a specific product. This allows banking sector employees to determine what services their customers would be interested in."
   language: "Python"
   stars: 2
-  year: "2021"
+  year: "2020"
   fork: false
 
 - name: "HeartAttackPrediction"
@@ -57,18 +57,18 @@
   year: "2019"
   fork: false
 
-- name: "carekit-hyperprotect-lab"
-  url: "https://github.com/fawazsiddiqi/carekit-hyperprotect-lab"
-  description: "CareKit is an open source framework that helps users better understand and manage their health by creating dynamic care plans, tracking symptoms, connecting to care teams, and more. CareKit itself doesn’t include a back end, so it’s up to the developers to include a back end of their choice. This typically means implementing the synchronization API for their cloud provider of choice. IBM was one of the first cloud providers to implement the synchronization API, and consumed the Hyper Protect set of offerings to provide a HIPAA-ready back end."
+- name: "MARIESimulator"
+  url: "https://github.com/fawazsiddiqi/MARIESimulator"
+  description: "Marie Assembly Program"
   language: ""
   stars: 0
-  year: "2021"
-  fork: true
+  year: "2019"
+  fork: false
 
 - name: "Tovit"
   url: "https://github.com/fawazsiddiqi/Tovit"
   description: "A COVID-19 toolkit |  a one-stop-app with all the assets you would require to stay safe from COVID-19."
-  language: ""
+  language: "JavaScript"
   stars: 0
   year: "2020"
   fork: true
