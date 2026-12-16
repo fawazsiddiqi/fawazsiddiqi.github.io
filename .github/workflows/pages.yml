@@ -9,6 +9,8 @@ on:
       - .gitignore
       - _templates/**
       - tools/refresh-repos.py
+  pull_request:     # build-only check; no paths-ignore, a skipped required check blocks the PR
+    branches: [main]
   schedule:
     - cron: "17 6 * * 1"   # weekly Credly refresh
   workflow_dispatch:
@@ -19,7 +21,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}   # PR builds never cancel a live deploy
   cancel-in-progress: true
 
 jobs:
@@ -35,6 +37,7 @@ jobs:
       - uses: actions/jekyll-build-pages@v1   # same github-pages gem as the branch build
       - uses: actions/upload-pages-artifact@v5
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
