@@ -3,5 +3,5 @@ name: Middleware Modernization
 order: 8
 context: Banking · Modernization
 tools: [Middleware, Integration]
-description: Ran modernization workshops for a bank's middleware team, then worked hands-on with them to build and test the new approach.
+description: Helped a bank plan how to modernize the middleware that connects its applications. I ran the workshops, advised on architecture and best practices, then worked hands-on with the team to build and test the approach.
 ---
