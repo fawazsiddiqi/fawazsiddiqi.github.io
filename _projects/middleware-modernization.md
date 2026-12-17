@@ -1,7 +1,7 @@
 ---
 name: Middleware Modernization
-order: 3
-context: Banking · Architecture direction
-tools: [Integration, Middleware]
-description: Led modernization workshops for a bank's middleware team, setting architecture direction and best practices. Worked hands-on with the team to build and test the modernized approach.
+order: 8
+context: Banking · Modernization
+tools: [Middleware, Integration]
+description: Ran modernization workshops for a bank's middleware team, then worked hands-on with them to build and test the new approach.
 ---

@@ -1,7 +1,7 @@
 ---
 name: Housing Price Predictor
-order: 10
+order: 12
 context: Machine learning
-tools: [Watson WML, Watson Studio, IBM Cloud]
-description: Built a machine learning model that predicts house prices from a given set of inputs, using Data Refinery and the Watson Machine Learning service.
+tools: [Watson Machine Learning, Watson Studio, IBM Cloud]
+description: Built a machine learning model that predicts house prices, from data preparation through to prediction.
 ---

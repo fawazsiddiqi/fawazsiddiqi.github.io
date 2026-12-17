@@ -1,7 +1,7 @@
 ---
 name: Banking API Modernization
-order: 2
+order: 7
 context: Banking · Platform migration
-tools: [API Connect, API Management]
-description: Guiding a bank through modernizing its API management platform and moving it to a new deployment model. I work with delivery specialists on architecture decisions, migration approach and adoption.
+tools: [API Connect]
+description: Guiding a bank through moving its API management platform to a new deployment model, from architecture decisions to migration and adoption.
 ---
