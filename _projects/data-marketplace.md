@@ -1,7 +1,7 @@
 ---
 name: Data Marketplace Platform
 order: 5
-context: Data products · Data governance
+context: Cross-industry · Data governance
 tools: [IBM Cloud Satellite, OpenShift, Cloud Pak for Data, watsonx.data, Cloud Pak for Integration]
 description: Built the platform for a marketplace where organizations can publish, discover and buy governed data products, hosted entirely in-country. Proved it from publishing to purchase across several industry use cases.
 ---
