@@ -1,7 +1,7 @@
 ---
 name: RecoHealth
-order: 7
-context: Blockchain
-tools: [Hyperledger Fabric, Blockchain]
-description: A Blockchain based Health Record Management System which allows doctors and patients to view and share records through a blockchain network which consists of hospitals.
+order: 10
+context: Healthcare · Blockchain
+tools: [Hyperledger Fabric]
+description: A health record system that lets doctors and patients view and share records across a network of hospitals, built on blockchain.
 ---

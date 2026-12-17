@@ -1,7 +1,7 @@
 ---
 name: Open Banking Platform
 order: 1
-context: Banking · Middle East · Regional cloud
+context: Banking · Regional cloud
 tools: [IBM Cloud Satellite, OpenShift, Cloud Pak for Integration]
-description: Live open banking platform for a major Middle Eastern bank, with third-party payment providers already onboarded. Managed OpenShift and API management run on a regional cloud, so customer data stays in-country.
+description: A major Middle Eastern bank needed to connect with payment providers without its data leaving the country. I architected a managed API platform on a regional cloud, which is now live and being extended to other parts of the bank.
 ---

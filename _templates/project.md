@@ -7,7 +7,7 @@
 
 name: Project name
 order: 4                      # position on the page: 1 comes first
-context: Banking · Middle East # small line above the title: sector, region, setting
+context: Banking · Regional cloud # small line above the title: sector, region, setting
 tools: [Tool A, Tool B, IBM Cloud]
 description: Lead with the result, not "Architected...". Two or three sentences.
 
