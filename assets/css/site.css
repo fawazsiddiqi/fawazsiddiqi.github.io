@@ -724,7 +724,6 @@ a.card:active { transform: scale(0.985); transition-duration: 0.12s; }
 .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; color: var(--ink-3); font-size: var(--step--1); }
 .card-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
 .lang::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lang-color, var(--ink-3)); }
-@media (min-width: 720px) { .cards-2 { grid-template-columns: repeat(2, 1fr); } }
 .card-context { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
 .repo-name { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 500; overflow-wrap: anywhere; }
 

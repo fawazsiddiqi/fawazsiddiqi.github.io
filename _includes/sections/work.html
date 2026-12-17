@@ -10,7 +10,7 @@
       <h2 class="section-title">Selected <em>work</em></h2>
     </header>
 
-    <div class="grid cards cards-2">
+    <div class="grid cards">
       {%- for project in projects %}
       {%- assign href = project.redirect_to -%}
       <{% if href %}a href="{{ href }}"{% if site.open_new_tab %} target="_blank" rel="noopener"{% endif %}{% else %}article{% endif %} class="panel card reveal">
