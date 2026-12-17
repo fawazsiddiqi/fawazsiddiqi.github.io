@@ -13,7 +13,8 @@
 
     <div class="grid cards">
       {%- for project in projects %}
-      {%- assign pair = covers[forloop.index0] | split: "," -%}
+      {%- assign ci = forloop.index0 | modulo: covers.size -%}
+      {%- assign pair = covers[ci] | split: "," -%}
       {%- assign href = project.redirect_to -%}
       <{% if href %}a href="{{ href }}"{% if site.open_new_tab %} target="_blank" rel="noopener"{% endif %}{% else %}article{% endif %} class="panel card reveal">
         <span class="card-cover" aria-hidden="true" style="--c1:var(--pool-{{ pair[0] }});--c2:var(--pool-{{ pair[1] }})"></span>
