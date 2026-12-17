@@ -7,8 +7,9 @@
 
 name: Project name
 order: 4                      # position on the page: 1 comes first
+context: Banking · Middle East # small line above the title: sector, region, setting
 tools: [Tool A, Tool B, IBM Cloud]
-description: What it is, what it did and who it was for. Two or three sentences.
+description: Lead with the result, not "Architected...". Two or three sentences.
 
 # Optional: makes the whole card a link (GitHub repo, demo, case study...).
 # redirect_to: https://github.com/fawazsiddiqi/your-repo

@@ -1,6 +1,5 @@
 {%- assign projects = site.projects | sort: "order" -%}
 {%- assign github = site.data.social | where: "name", "GitHub" | first -%}
-{%- assign covers = "1,3|2,1|3,4|4,2|1,2|2,3" | split: "|" -%}
 
 <h1 class="sr-only">Work</h1>
 
@@ -11,12 +10,11 @@
       <h2 class="section-title">Selected <em>work</em></h2>
     </header>
 
-    <div class="grid cards">
+    <div class="grid cards cards-2">
       {%- for project in projects %}
-      {%- assign pair = covers[forloop.index0] | split: "," -%}
       {%- assign href = project.redirect_to -%}
       <{% if href %}a href="{{ href }}"{% if site.open_new_tab %} target="_blank" rel="noopener"{% endif %}{% else %}article{% endif %} class="panel card reveal">
-        <span class="card-cover" aria-hidden="true" style="--c1:var(--pool-{{ pair[0] }});--c2:var(--pool-{{ pair[1] }})"></span>
+        {%- if project.context %}<p class="card-context">{{ project.context }}</p>{% endif %}
         <h3 class="card-title">
           {{ project.name }}
           {%- if href %}<svg class="i" aria-hidden="true"><use href="#i-external"></use></svg>{% endif %}
