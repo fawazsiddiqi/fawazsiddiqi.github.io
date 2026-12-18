@@ -36,6 +36,13 @@
   {%- comment %} On posts, drop jekyll-seo-tag's BlogPosting JSON-LD (its author is a bare name) and
       emit our own whose author is the /#person entity below, so posts link to the full profile. {% endcomment %}
   {%- capture seo_tags %}{% seo %}{% endcapture %}
+  {%- comment %} seo_title in a post's front matter replaces the <title> tag as written (no
+      " | site" suffix); the page heading, cards and social titles keep page.title. {% endcomment %}
+  {%- if page.seo_title %}
+    {%- assign seo_head = seo_tags | split: '<title>' | first %}
+    {%- assign seo_rest = seo_tags | split: '</title>' | last %}
+    {%- capture seo_tags %}{{ seo_head }}<title>{{ page.seo_title | escape }}</title>{{ seo_rest }}{% endcapture %}
+  {%- endif %}
   {{ seo_tags | split: '<script type="application/ld+json">' | first }}
   <script type="application/ld+json">
     {

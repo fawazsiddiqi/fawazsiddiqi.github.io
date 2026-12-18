@@ -1,5 +1,6 @@
 ---
 title: "Beyond the Hyperscaler: How Tech Leaders Are Architecting for Digital Sovereignty"
+seo_title: "Beyond the Hyperscaler: Architecting for Digital Sovereignty"
 description: "How enterprise architects design for digital sovereignty, sovereign AI and data residency, and the trade-offs in cost, velocity and portability."
 tags: [Digital Sovereignty, Cloud Architecture, Sovereign AI, Enterprise Architecture, Platform Engineering, Data Residency, Hybrid Cloud]
 image: /cdn-cgi/image/width=1200,height=630,fit=cover,quality=80,format=jpeg/assets/img/blog/2026-12-14-architecting-digital-sovereignty-hybrid-cloud-ai.jpg
