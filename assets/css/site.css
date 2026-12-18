@@ -782,6 +782,7 @@ html:has(.zoom[open]) { overflow: hidden; }
   display: grid; place-items: center; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--edge); background: var(--panel-solid); color: var(--ink);
   font: inherit; font-size: 1.5rem; line-height: 1;
+  padding: 0 0 0.1em;   /* Geist's × sits low in its line box; this lifts it to the circle's centre */
   transition: transform 0.2s var(--ease);
 }
 .zoom-close:active { transform: scale(0.9); transition-duration: 0.1s; }
