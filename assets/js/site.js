@@ -368,6 +368,7 @@
     const el = document.createElement("dialog");
     el.className = "zoom";
     el.setAttribute("aria-label", "Zoomed image");
+    el.tabIndex = -1;   // focused on open instead of the close button, so a tap shows no ring
     el.innerHTML = '<img alt=""><button class="zoom-close" type="button" aria-label="Close">×</button>' +
       '<p class="zoom-hint">Scroll, pinch or double-tap to zoom</p>';
     document.body.append(el);
@@ -465,6 +466,7 @@
       zoom.img.alt = pic.alt;
       zoom.img.src = a.href;
       zoom.el.showModal();
+      zoom.el.focus();
       zoom.img.decode().catch(() => {}).then(() => zoom.reset());
     }, true);
   }
