@@ -761,6 +761,31 @@ a.card:active { transform: scale(0.985); transition-duration: 0.12s; }
 .prose img { border-radius: var(--r-md); margin: 1.5rem 0; }
 /* Diagrams ship a light and a dark render; show the one for the current theme. */
 :root[data-theme="dark"] .only-light, :root[data-theme="light"] .only-dark { display: none; }
+/* Clicking a diagram opens it full screen (site.js); a transform zooms and pans it. */
+.prose a.diagram { cursor: zoom-in; }
+html:has(.zoom[open]) { overflow: hidden; }
+.zoom {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; touch-action: none;
+  background: var(--bg); color: var(--ink);
+}
+.zoom::backdrop { background: transparent; }
+.zoom img {
+  position: absolute; left: 0; top: 0; max-width: none;
+  transform-origin: 0 0; border-radius: var(--r-md);
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+}
+.zoom img:active { cursor: grabbing; }
+.zoom-close {
+  position: absolute; top: 1rem; right: 1rem; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--edge); background: var(--panel-solid); color: var(--ink);
+  font: inherit; font-size: 1.5rem; line-height: 1;
+}
+.zoom-hint {
+  position: absolute; left: 1rem; right: 1rem; bottom: 1rem; margin: 0;
+  text-align: center; color: var(--ink-3); font-size: var(--step--1); pointer-events: none;
+}
 .prose blockquote {
   margin: 1.5rem 0; padding-left: 1.1rem;
   border-left: 2px solid var(--accent); color: var(--ink-3);

@@ -357,6 +357,118 @@
 
   if (nav) registerRefraction(nav, { radius: 999, bezel: 16, scale: 26, extra: "blur(7px) saturate(180%)" });
 
+  /* ---------- diagram zoom ---------------------------------------------- */
+
+  // A diagram link opens its picture full screen instead of a new page: wheel, pinch,
+  // double-click/tap or +/- zoom, dragging or the arrow keys pan, Esc or a tap beside it
+  // closes. New-tab clicks and pages without JS still follow the link to the file.
+  // Captured on document so it runs before the iOS in-place navigation handler.
+  let zoom;
+  function buildZoom() {
+    const el = document.createElement("dialog");
+    el.className = "zoom";
+    el.setAttribute("aria-label", "Zoomed image");
+    el.innerHTML = '<img alt=""><button class="zoom-close" type="button" aria-label="Close">×</button>' +
+      '<p class="zoom-hint">Scroll, pinch or double-tap to zoom</p>';
+    document.body.append(el);
+    const img = $("img", el);
+    const MAX = 6;
+    let s = 1, x = 0, y = 0;
+
+    const apply = (animate) => {
+      img.style.transition = animate && !reduceMotion.matches ? "transform 0.25s var(--ease)" : "none";
+      img.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    };
+    // fit the picture to the screen (SVGs scale up crisply; the PNGs are 2x)
+    const reset = (animate) => {
+      const W = el.clientWidth, H = el.clientHeight;
+      const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1;
+      const f = Math.min((W - 32) / nw, (H - 112) / nh);
+      img.style.width = nw * f + "px";
+      s = 1; x = (W - nw * f) / 2; y = (H - nh * f) / 2;
+      apply(animate);
+    };
+    const zoomAt = (cx, cy, k, animate) => {
+      const next = clamp(s * k, 1, MAX);
+      if (next === 1) return reset(animate);
+      k = next / s;
+      x = cx - (cx - x) * k; y = cy - (cy - y) * k; s = next;
+      apply(animate);
+    };
+
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.002)));
+    }, { passive: false });
+
+    // pointers: one drags (when zoomed), two pinch; a still tap on the picture twice
+    // toggles zoom, a tap beside it closes
+    const pts = new Map();
+    let start = null, moved = false, onImg = false, lastTap = 0;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".zoom-close")) return;
+      el.setPointerCapture(e.pointerId);   // later events target el, so note what was hit now
+      if (!pts.size) { start = [e.clientX, e.clientY]; moved = false; onImg = e.target === img; }
+      else moved = true;
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+    });
+    el.addEventListener("pointermove", (e) => {
+      const p = pts.get(e.pointerId);
+      if (!p) return;
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        const [c, d] = [...pts.values()];
+        const mx = (c[0] + d[0]) / 2, my = (c[1] + d[1]) / 2;
+        x += mx - (a[0] + b[0]) / 2; y += my - (a[1] + b[1]) / 2;
+        zoomAt(mx, my, Math.hypot(c[0] - d[0], c[1] - d[1]) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1));
+        return;
+      }
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 6) moved = true;
+      if (moved && s > 1) { x += e.clientX - p[0]; y += e.clientY - p[1]; apply(); }
+    });
+    const up = (e) => {
+      if (!pts.delete(e.pointerId) || pts.size || moved || e.type === "pointercancel") return;
+      if (!onImg) return el.close();
+      if (e.timeStamp - lastTap < 320) {
+        lastTap = 0;
+        s > 1 ? reset(true) : zoomAt(e.clientX, e.clientY, 2.5, true);
+      } else lastTap = e.timeStamp;
+    };
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+
+    el.addEventListener("keydown", (e) => {
+      const W = el.clientWidth / 2, H = el.clientHeight / 2;
+      const pan = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[e.key];
+      if (e.key === "+" || e.key === "=") zoomAt(W, H, 1.5, true);
+      else if (e.key === "-") zoomAt(W, H, 1 / 1.5, true);
+      else if (e.key === "0") reset(true);
+      else if (pan && s > 1) { x += pan[0]; y += pan[1]; apply(true); }
+      else return;
+      e.preventDefault();
+    });
+    $(".zoom-close", el).addEventListener("click", () => el.close());
+    el.addEventListener("close", () => pts.clear());
+    addEventListener("resize", () => el.open && reset());
+    return { el, img, reset };
+  }
+
+  if (window.HTMLDialogElement) {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest(".prose a.diagram");
+      const pic = a && $("img", a);
+      if (!pic || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      zoom ||= buildZoom();
+      zoom.img.alt = pic.alt;
+      zoom.img.src = a.href;
+      zoom.el.showModal();
+      zoom.img.decode().catch(() => {}).then(() => zoom.reset());
+    }, true);
+  }
+
   /* ---------- boot ------------------------------------------------------ */
 
   let resizeRaf = 0;
