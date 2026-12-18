@@ -770,6 +770,7 @@ html:has(.zoom[open]) { overflow: hidden; }
   background: var(--bg); color: var(--ink);
 }
 .zoom::backdrop { background: transparent; }
+.zoom:focus { outline: none; }
 .zoom img {
   position: absolute; left: 0; top: 0; max-width: none;
   transform-origin: 0 0; border-radius: var(--r-md);
@@ -781,7 +782,9 @@ html:has(.zoom[open]) { overflow: hidden; }
   display: grid; place-items: center; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--edge); background: var(--panel-solid); color: var(--ink);
   font: inherit; font-size: 1.5rem; line-height: 1;
+  transition: transform 0.2s var(--ease);
 }
+.zoom-close:active { transform: scale(0.9); transition-duration: 0.1s; }
 .zoom-hint {
   position: absolute; left: 1rem; right: 1rem; bottom: 1rem; margin: 0;
   text-align: center; color: var(--ink-3); font-size: var(--step--1); pointer-events: none;
