@@ -1,5 +1,6 @@
 ---
 title: "Beyond the Hype: Practical Integration for the AI Era"
+seo_title: "Beyond the Hype: Practical Integration for the AI Era"
 description: "Why your AI strategy is really an integration strategy"
 tags: [Agentic AI, Enterprise Integration, API Management, Event-Driven Architecture, Hybrid Cloud, Digital Sovereignty, Model Context Protocol, Application Modernization, Enterprise Architecture]
 image: /cdn-cgi/image/width=1200,height=630,fit=cover,quality=80,format=jpeg/assets/img/blog/igor-omilaev-2026-11-30-beyond-the-hype-practical-integration-for-the-ai-era.jpg

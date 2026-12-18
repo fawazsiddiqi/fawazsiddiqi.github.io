@@ -12,6 +12,11 @@ title: "Your post title"
 description: "One or two sentences. Shown on the Writing page card and in search results."
 tags: [Cloud, Architecture]
 
+# Optional: a shorter title for the browser tab and search results (aim for under 60
+# characters). Used exactly as written, without " | Fawaz Siddiqi". The page heading,
+# Writing page card and social share cards keep the title above.
+# seo_title: "Shorter title for search"
+
 # Optional: the picture used when the post is shared on LinkedIn, X, etc.
 # Any size works: put the photo in assets/img/blog/ and change only the filename at
 # the end. The /cdn-cgi/image/ part has Cloudflare crop it to 1200 x 630 and compress

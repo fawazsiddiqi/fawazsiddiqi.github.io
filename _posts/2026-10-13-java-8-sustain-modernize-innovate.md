@@ -1,5 +1,6 @@
 ---
 title: "Java 8 Isn't Going Away Tomorrow, but Your Excuses Are"
+seo_title: "Java 8 Isn't Going Away Tomorrow, but Your Excuses Are"
 description: "A Sustain, Modernize, Innovate playbook for enterprise Java"
 tags: [Java, Modernization, Architecture, Cloud]
 image: /assets/img/blog/2026-10-13-java-8-sustain-modernize-innovate-share.jpg
