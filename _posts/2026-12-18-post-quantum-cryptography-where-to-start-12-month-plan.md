@@ -84,3 +84,7 @@ Digital sovereignty is ultimately about control: making sure no external actor, 
 The organizations that come out strongest won't be the ones that checked a compliance box by 2030. They will be the ones that automated certificate lifecycles and kept a live CBOM, so that swapping an algorithm is a routine configuration change instead of a crisis.
 
 If you do one thing this quarter, find out where your cryptography lives and who controls your keys. Everything else depends on that.
+
+---
+
+*The views in this post are my own.*
