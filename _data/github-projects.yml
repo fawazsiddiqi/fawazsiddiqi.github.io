@@ -25,9 +25,9 @@
   year: "2020"
   fork: false
 
-- name: "CFC-Water-Ridgewood"
-  url: "https://github.com/fawazsiddiqi/CFC-Water-Ridgewood"
-  description: "The example Node-RED flows and dashboards can help you build a water quality dashboard using GeoJSON. After completing this tutorial, you will be ready to modify these example flows and dashboards to create your own map and data visualization solution."
+- name: "LnL-CLustering"
+  url: "https://github.com/fawazsiddiqi/LnL-CLustering"
+  description: "Use unsupervised learning to discover groupings and anomalies in data."
   language: ""
   stars: 0
   year: "2021"
