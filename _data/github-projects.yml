@@ -27,10 +27,10 @@
 
 - name: "LnL-CLustering"
   url: "https://github.com/fawazsiddiqi/LnL-CLustering"
-  description: "Use unsupervised learning to discover groupings and anomalies in data."
-  language: ""
-  stars: 0
-  year: "2021"
+  description: ""
+  language: "Jupyter Notebook"
+  stars: 4
+  year: "2020"
   fork: false
 
 - name: "DataScienceMethodology"
